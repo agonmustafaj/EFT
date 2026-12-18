@@ -331,6 +331,8 @@ footer {
   }
   nav.open {
     display: grid;
+    z-index: 6;
+    padding-bottom: 36px;
   }
   nav a {
     padding: 8px;
@@ -466,6 +468,27 @@ section {
   border-top: 1px solid #aaa;
   padding-top: 24px;
   margin: 28px 0 10px;
+}
+.policy {
+  white-space: pre-line;
+  max-width: 54ch;
+  color: #505050;
+}
+label.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.programs.tight {
+  margin-top: 28px;
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+#form-error,
+#desk-error {
+  font-weight: 700;
 }
 .desk h2 {
   margin-top: 64px;
@@ -625,14 +648,32 @@ section {
     color: #666;
     letter-spacing: 1px;
   }
-  .desk td:nth-child(2):before {
+  .desk .roster-table td:nth-child(2):before {
     content: "Parent or adult";
   }
-  .desk td:nth-child(3):before {
+  .desk .roster-table td:nth-child(3):before {
     content: "Status · UTC";
   }
-  .desk td:nth-child(4):before {
+  .desk .roster-table td:nth-child(4):before {
     content: "Payment";
+  }
+  .desk .sessions-table td:nth-child(2):before {
+    content: "When";
+  }
+  .desk .sessions-table td:nth-child(3):before {
+    content: "Place";
+  }
+  .desk .sessions-table td:nth-child(4):before {
+    content: "Spots";
+  }
+  .desk .waitlist-table td:nth-child(2):before {
+    content: "Family";
+  }
+  .desk .waitlist-table td:nth-child(3):before {
+    content: "Status";
+  }
+  .desk .waitlist-table td:nth-child(4):before {
+    content: "Session";
   }
 }
 

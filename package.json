@@ -1,10 +1,16 @@
 {
-  "name": "eft-coach-preview",
+  "name": "elite-feet-training",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "validate": "node scripts/validate-artifact.mjs"
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "stripe": "^17.7.0"
   }
 }
-

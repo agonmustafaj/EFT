@@ -1,24 +1,38 @@
-# Elite Feet Training · Source handoff
+# Elite Feet Training
 
-This archive contains both current projects. Use Node.js 26.13 or compatible.
+Registration site for Elite Feet Training. Parents see live session availability, register a player, and pay before a spot is confirmed. The coach desk manages sessions, payments, cancellations, and the waitlist.
 
-## local-app
-Full Node/Express site with SQLite, registration and waitlist logic, payment integrations, admin dashboard and tests. From this folder run:
+## Run
 
-    npm ci
-    npm test
-    npm start
+```bash
+npm install
+EFT_ADMIN_PASSWORD='choose-a-password' npm start
+```
 
-Open http://127.0.0.1:3210 in your browser. Read local-app/README.md for the local-only demo default, configuration, photo credits and production checklist. The database initializes from schema.sql. No existing database is included. Use only fictional details. Keep the demo local.
+Open http://127.0.0.1:3210
 
-## hosted-demo
-This is the source for the shared preview with Coach Login. It uses a Worker for authentication and stores simulated entries in the visitor's tab. It has no connection to the local database. From this folder run:
+The database is created at `data/eft.sqlite` on first start and seeded with the two sample group sessions:
 
-    npm run build
-    npm run validate
+- 17:00–18:00 U8–U9, The Ground, capacity 10, 8 registered, 2 spots left
+- 20:00–21:00 U10–U12, The Ground, capacity 10, full, waitlist
 
-The generated Worker entry is dist/server/index.js. Configure EFT_DEMO_CODE as a private server environment secret for the coach login. The published password is excluded. The hosting manifest identifies the existing preview. Replace its project ID before deploying to a different Site.
+Sample session prices are $45.00 so checkout can be tested. Change prices, times, locations, and capacity in the coach desk.
 
-Edit pages for HTML, images and styles, src for browser logic and worker/index.js for server behavior. The build regenerates pages/site.js and pages/private/desk.js from src. The editable Three.js source for both projects is local-app/cinema.js and local-app/panels.js. Run npm run build in local-app to rebuild public/scene.js, then copy that bundle to hosted-demo/pages/scene.js if updating the public demo. Font and Three.js licenses for both projects are in local-app.
+## Payments
 
-No live payment credentials, private environment files, session databases, installed dependencies, Git history or previous archives are included.
+A spot is confirmed only after payment is verified.
+
+- Cards and Apple Pay use Stripe Checkout. Set `STRIPE_SECRET_KEY`. Set `STRIPE_WEBHOOK_SECRET` and point Stripe at `/api/stripe/webhook` for confirmation if the parent closes the success page. Set `PUBLIC_URL` to the public origin.
+- If `STRIPE_SECRET_KEY` is missing, card checkout refuses and does not confirm a spot.
+- Venmo creates a pending registration. The spot stays unconfirmed until the coach marks the payment paid. Set `VENMO_HANDLE` to show the handle on the payment page.
+- There is no demo button that marks a spot paid.
+
+## Coach desk
+
+`/admin/` stays closed until `EFT_ADMIN_PASSWORD` is set. The desk shows registered players, payment status, remaining spots, waitlists, and contact messages. The coach can add or remove players, cancel registrations, offer an open spot to the next waitlist family, and create or edit sessions.
+
+## Tests
+
+```bash
+npm test
+```
